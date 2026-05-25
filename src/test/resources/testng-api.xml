@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+    ReqRes API-only Test Suite
+    ==========================
+    Run API tests only:
+        mvn test -Dsurefire.suiteXmlFiles=src/test/resources/testng-api.xml
+
+    Run smoke subset:
+        mvn test -Dsurefire.suiteXmlFiles=src/test/resources/testng-api.xml -Dgroups=smoke
+
+    Run full regression (UI + API):
+        mvn test   (uses default testng.xml)
+
+    Notes:
+     - No browser or WebDriver is started.
+     - Thread count is conservative to respect ReqRes rate limits.
+-->
+<suite name="ReqRes API Regression Suite" verbose="1" parallel="methods" thread-count="2">
+
+    <test name="User API Tests" preserve-order="true">
+        <classes>
+            <class name="com.saucedemo.tests.api.UserApiTest"/>
+        </classes>
+    </test>
+
+</suite>

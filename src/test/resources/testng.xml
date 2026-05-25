@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+    SauceDemo Automation Framework — TestNG Suite Definition
+    =========================================================
+    Run all tests:      mvn test
+    Run specific suite: mvn test -Dsurefire.suiteXmlFiles=src/test/resources/testng.xml
+    Override browser:   mvn test -Dbrowser=firefox
+    Run headless:       mvn test -Dheadless=true
+-->
+
+<suite name="SauceDemo Full Regression Suite" verbose="1" parallel="methods" thread-count="2">
+
+    <listeners>
+        <listener class-name="com.saucedemo.listeners.TestListener"/>
+    </listeners>
+
+    <!-- ===================================================== -->
+    <!-- Login Tests                                            -->
+    <!-- ===================================================== -->
+    <test name="Login Tests" preserve-order="true">
+        <groups>
+            <run>
+                <include name="login"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.saucedemo.tests.LoginTest"/>
+        </classes>
+    </test>
+
+    <!-- ===================================================== -->
+    <!-- Cart / Inventory Tests                                 -->
+    <!-- ===================================================== -->
+    <test name="Cart Tests" preserve-order="true">
+        <classes>
+            <class name="com.saucedemo.tests.CartTest"/>
+        </classes>
+    </test>
+
+    <!-- ===================================================== -->
+    <!-- Checkout Tests                                         -->
+    <!-- ===================================================== -->
+    <test name="Checkout Tests" preserve-order="true">
+        <classes>
+            <class name="com.saucedemo.tests.CheckoutTest"/>
+        </classes>
+    </test>
+
+
+    <!-- ===================================================== -->
+    <!-- API Tests — ReqRes (no WebDriver involved)             -->
+    <!-- ===================================================== -->
+    <test name="User API Tests" preserve-order="true">
+        <classes>
+            <class name="com.saucedemo.tests.api.UserApiTest"/>
+        </classes>
+    </test>
+
+</suite>

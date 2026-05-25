@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+    Smoke suite — run with: mvn test -Dsurefire.suiteXmlFiles=src/test/resources/testng-smoke.xml
+-->
+
+<suite name="SauceDemo Smoke Suite" verbose="1" parallel="false">
+
+    <listeners>
+        <listener class-name="com.saucedemo.listeners.TestListener"/>
+    </listeners>
+
+    <test name="Smoke Tests">
+        <classes>
+            <class name="com.saucedemo.tests.LoginTest">
+                <methods>
+                    <include name="testSuccessfulLogin"/>
+                    <include name="testLockedOutUserCannotLogin"/>
+                </methods>
+            </class>
+            <class name="com.saucedemo.tests.CartTest">
+                <methods>
+                    <include name="testAddSingleItemToCart"/>
+                    <include name="testCartContainsCorrectItem"/>
+                </methods>
+            </class>
+            <class name="com.saucedemo.tests.CheckoutTest">
+                <methods>
+                    <include name="testCompleteCheckoutFlow"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+</suite>

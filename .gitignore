@@ -1,0 +1,20 @@
+# Maven
+target/
+*.class
+
+# IDE
+.idea/
+*.iml
+.eclipse/
+.project
+.classpath
+.settings/
+
+# Reports & logs (generated at runtime)
+reports/
+logs/
+screenshots/
+
+# OS
+.DS_Store
+Thumbs.db
